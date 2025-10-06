@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Employee List</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    h1 { text-align: center; }
+    input, button { padding: 6px; margin: 4px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    .actions button { margin-right: 5px; }
+  </style>
+</head>
+<body>
+  <h1>Employee List</h1>
+
+  <div>
+    <input type="text" id="name" placeholder="Employee Name">
+    <input type="text" id="phone" placeholder="Phone Number">
+    <button onclick="addEmployee()">Add</button>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Phone</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody id="employeeTable"></tbody>
+  </table>
+
+  <script>
+    let employees = [];
+    let editIndex = -1;
+
+    function addEmployee() {
+      const name = document.getElementById("name").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+
+      if (!name || !phone) {
+        alert("Please enter both name and phone.");
+        return;
+      }
+
+      if (editIndex === -1) {
+        employees.push({ name, phone });
+      } else {
+        employees[editIndex] = { name, phone };
+        editIndex = -1;
+      }
+
+      document.getElementById("name").value = "";
+      document.getElementById("phone").value = "";
+      renderTable();
+    }
+
+    function editEmployee(index) {
+      document.getElementById("name").value = employees[index].name;
+      document.getElementById("phone").value = employees[index].phone;
+      editIndex = index;
+    }
+
+    function deleteEmployee(index) {
+      employees.splice(index, 1);
+      renderTable();
+    }
+
+    function renderTable() {
+      const table = document.getElementById("employeeTable");
+      table.innerHTML = "";
+      employees.forEach((emp, i) => {
+        table.innerHTML += `
+          <tr>
+            <td>${emp.name}</td>
+            <td>${emp.phone}</td>
+            <td class="actions">
+              <button onclick="editEmployee(${i})">Edit</button>
+              <button onclick="deleteEmployee(${i})">Delete</button>
+            </td>
+          </tr>`;
+      });
+    }
+  </script>
+</body>
+</html>
